@@ -2,7 +2,7 @@
 
 2026년 12월 대법원장 탄핵소추 사안에 대한 전국 대학가 시국선언·대자보 현황을 지역별로 정리한 지도 페이지입니다.
 
-- 공개 주소: https://leeier9700-commits.github.io/impeachment-declaration-map/
+- 공개 주소 (GitHub Pages): https://leeier9700-commits.github.io/-impeachment-declaration-map/
 - 자료 출처: 각 항목에 표기된 언론 보도 및 대학시국선언지도 등 공개 자료
 - 기준 시점: 2026-12-14
 
