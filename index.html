@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>대법원 탄핵소추 학교별 시국선언·대자보 지도</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #F0F2F5;
+    --text: #111827;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --red: #DC2626;
+    --red-soft: rgba(220, 38, 38, 0.12);
+    --red-border: rgba(220, 38, 38, 0.32);
+    --blue: #2563EB;
+    --blue-soft: rgba(37, 99, 235, 0.12);
+    --blue-border: rgba(37, 99, 235, 0.32);
+    --mix: #7C3AED;
+    --mix-soft: rgba(124, 58, 237, 0.12);
+    --mix-border: rgba(124, 58, 237, 0.32);
+    --map-land: #E8ECF2;
+    --map-land-hover: #DCE3EE;
+    --map-stroke: #FFFFFF;
+    --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1116;
+      --surface: #161B22;
+      --surface-2: #1F2630;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --border: #2D3643;
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --red-border: rgba(248, 113, 113, 0.38);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.38);
+      --mix: #A78BFA;
+      --mix-soft: rgba(167, 139, 250, 0.16);
+      --mix-border: rgba(167, 139, 250, 0.38);
+      --map-land: #232B36;
+      --map-land-hover: #2C3644;
+      --map-stroke: #161B22;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Black Han Sans", Pretendard, sans-serif;
+    font-size: clamp(22px, 4.5vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.red { background: var(--red); }
+  .dot.blue { background: var(--blue); }
+  .dot.mix { background: linear-gradient(90deg, var(--red) 50%, var(--blue) 50%); }
+
+  /* Summary */
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .stat-val {
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .stat-val.red { color: var(--red); }
+  .stat-val.blue { color: var(--blue); }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .ratio-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    display: flex;
+  }
+  .ratio-red { background: var(--red); transition: width 0.25s ease; }
+  .ratio-blue { background: var(--blue); transition: width 0.25s ease; }
+  .ratio-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .seg-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .seg-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .seg-btn.red.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .seg-btn.blue.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .seg-btn.mix.active {
+    background: var(--mix);
+    color: #fff;
+    border-color: var(--mix);
+  }
+  .search-box {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-box:focus {
+    border-color: var(--blue);
+  }
+
+  /* Layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 840px) {
+    .main-grid {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: start;
+    }
+  }
+
+  /* Map Card */
+  .map-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .map-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .map-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .reset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .svg-wrap {
+    width: 100%;
+    position: relative;
+  }
+  svg#korea-map {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .region-shape {
+    fill: var(--map-land);
+    stroke: var(--map-stroke);
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill 0.15s ease, transform 0.15s ease;
+  }
+  .region-group:hover .region-shape {
+    fill: var(--map-land-hover);
+  }
+  .region-group.selected .region-shape {
+    stroke: var(--text);
+    stroke-width: 3;
+  }
+  .region-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--text);
+    pointer-events: none;
+    text-anchor: middle;
+  }
+  .pin-group {
+    cursor: pointer;
+  }
+  .pin-text {
+    font-size: 10px;
+    font-weight: 800;
+    fill: #FFFFFF;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .school-type-tag {
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--text);
+    pointer-events: none;
+  }
+
+  /* List Card */
+  .list-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .list-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .list-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .school-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .school-item {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    background: var(--surface);
+  }
+  .school-item.stance-red {
+    border-left: 4px solid var(--red);
+  }
+  .school-item.stance-blue {
+    border-left: 4px solid var(--blue);
+  }
+  .school-item.stance-mix {
+    border-left: 4px solid var(--mix);
+  }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .school-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .badge.level {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .badge.red {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+  }
+  .badge.blue {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid var(--blue-border);
+  }
+  .badge.mix {
+    background: var(--mix-soft);
+    color: var(--mix);
+    border: 1px solid var(--mix-border);
+  }
+  .item-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stmt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stmt {
+    font-size: 12.5px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--surface-2);
+  }
+  .stmt.red { background: var(--red-soft); }
+  .stmt.blue { background: var(--blue-soft); }
+  .stmt-head {
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .stmt-head.red { color: var(--red); }
+  .stmt-head.blue { color: var(--blue); }
+  .stmt-src {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .sources-box {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .sources-box a {
+    color: var(--blue);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">2026.12.14 기준 · 온라인·SNS 시국선언·대자보 현황</div>
+    <h1>대법원장 탄핵소추 학교별 시국선언 지도</h1>
+    <div class="sub">국회 조희대 대법원장 탄핵소추안 가결(12.10) 이후 온라인·SNS·언론에 공개된 대학교·고교·중학교 성명과 대자보를 정리했습니다.</div>
+    <div class="legend-bar">
+      <span class="pill"><span class="dot red"></span>반대 (탄핵 비판·우려)</span>
+      <span class="pill"><span class="dot blue"></span>찬성 (탄핵 지지·환영)</span>
+      <span class="pill"><span class="dot mix"></span>찬반 공존 학교</span>
+    </div>
+  </header>
+
+  <section class="summary-card">
+    <div class="summary-grid">
+      <div class="stat">
+        <div class="stat-label">대학 시국선언</div>
+        <div class="stat-val" id="sum-total">250건</div>
+        <div class="stat-sub">125개교 · 대학시국선언지도</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">탄핵 반대·우려</div>
+        <div class="stat-val red" id="sum-red">212건</div>
+        <div class="stat-sub" id="sum-red-sub">대학 212 + 중·고교 8</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">탄핵 찬성·지지</div>
+        <div class="stat-val blue" id="sum-blue">32~49건</div>
+        <div class="stat-sub" id="sum-blue-sub">지도 32 · 조반반 49건</div>
+      </div>
+    </div>
+    <div class="ratio-track">
+      <div class="ratio-red" id="ratio-red" style="width: 86.9%;"></div>
+      <div class="ratio-blue" id="ratio-blue" style="width: 13.1%;"></div>
+    </div>
+    <div class="ratio-caption">
+      <span id="cap-left">대학시국선언지도 기준: 반대·우려 212건 (86.9%)</span>
+      <span id="cap-right">지지 32건 (13.1%) · 기타 6건</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="seg-row" id="level-filters">
+      <button class="seg-btn active" data-level="all">전체 학교</button>
+      <button class="seg-btn" data-level="univ">대학교</button>
+      <button class="seg-btn" data-level="high">고등학교</button>
+      <button class="seg-btn" data-level="mid">중학교</button>
+    </div>
+    <div class="seg-row" id="stance-filters">
+      <button class="seg-btn active" data-stance="all">전체 입장</button>
+      <button class="seg-btn red" data-stance="red">🔴 탄핵 반대</button>
+      <button class="seg-btn blue" data-stance="blue">🔵 탄핵 찬성</button>
+      <button class="seg-btn mix" data-stance="mix">🟣 찬반 공존</button>
+    </div>
+    <input type="search" class="search-box" id="search-input" placeholder="학교명, 지역, 대자보·성명 키워드 검색 (예: 서울대, 청옥중, 로스쿨)">
+  </section>
+
+  <div class="main-grid">
+    <section class="map-card">
+      <div class="map-head">
+        <div class="map-title">대한민국 시·도별 분포 지도</div>
+        <button class="reset-btn" id="reset-region">전국 전체 보기</button>
+      </div>
+      <div class="svg-wrap">
+        <svg id="korea-map" viewBox="0 0 460 560" aria-label="대한민국 시·도별 탄핵소추 찬반 지도">
+          <!-- Regions rendered via SVG paths -->
+          <g class="region-group" data-region="경기">
+            <path class="region-shape" d="M120,62 L195,52 L222,95 L208,158 L168,175 L125,165 L108,118 Z"/>
+            <text class="region-label" x="180" y="138">경기</text>
+          </g>
+          <g class="region-group" data-region="서울">
+            <circle class="region-shape" cx="152" cy="112" r="24"/>
+            <text class="region-label" x="152" y="116">서울</text>
+          </g>
+          <g class="region-group" data-region="인천">
+            <path class="region-shape" d="M84,96 L122,96 L124,132 L86,136 Z"/>
+            <text class="region-label" x="104" y="120">인천</text>
+          </g>
+          <g class="region-group" data-region="강원">
+            <path class="region-shape" d="M198,42 L318,32 L362,138 L292,162 L212,148 L224,95 Z"/>
+            <text class="region-label" x="282" y="102">강원</text>
+          </g>
+          <g class="region-group" data-region="충북">
+            <path class="region-shape" d="M208,156 L292,162 L286,232 L238,256 L204,225 Z"/>
+            <text class="region-label" x="246" y="205">충북</text>
+          </g>
+          <g class="region-group" data-region="충남">
+            <path class="region-shape" d="M104,174 L198,168 L206,226 L186,262 L116,260 L96,214 Z"/>
+            <text class="region-label" x="148" y="216">충남</text>
+          </g>
+          <g class="region-group" data-region="세종">
+            <circle class="region-shape" cx="186" cy="214" r="14"/>
+            <text class="region-label" x="186" y="218" style="font-size:10px;">세종</text>
+          </g>
+          <g class="region-group" data-region="대전">
+            <circle class="region-shape" cx="204" cy="248" r="17"/>
+            <text class="region-label" x="204" y="252" style="font-size:11px;">대전</text>
+          </g>
+          <g class="region-group" data-region="전북">
+            <path class="region-shape" d="M116,266 L216,262 L226,326 L142,334 L108,302 Z"/>
+            <text class="region-label" x="166" y="300">전북</text>
+          </g>
+          <g class="region-group" data-region="광주">
+            <circle class="region-shape" cx="146" cy="364" r="17"/>
+            <text class="region-label" x="146" y="368" style="font-size:11px;">광주</text>
+          </g>
+          <g class="region-group" data-region="전남">
+            <path class="region-shape" d="M98,336 L212,332 L218,426 L132,442 L88,400 Z"/>
+            <text class="region-label" x="150" y="405">전남</text>
+          </g>
+          <g class="region-group" data-region="경북">
+            <path class="region-shape" d="M292,162 L386,154 L394,284 L322,300 L264,264 L286,222 Z"/>
+            <text class="region-label" x="336" y="226">경북</text>
+          </g>
+          <g class="region-group" data-region="대구">
+            <circle class="region-shape" cx="312" cy="284" r="18"/>
+            <text class="region-label" x="312" y="288" style="font-size:11px;">대구</text>
+          </g>
+          <g class="region-group" data-region="울산">
+            <path class="region-shape" d="M358,296 L404,296 L400,336 L358,334 Z"/>
+            <text class="region-label" x="380" y="320" style="font-size:11px;">울산</text>
+          </g>
+          <g class="region-group" data-region="부산">
+            <path class="region-shape" d="M346,342 L398,342 L390,382 L342,378 Z"/>
+            <text class="region-label" x="370" y="365" style="font-size:11px;">부산</text>
+          </g>
+          <g class="region-group" data-region="경남">
+            <path class="region-shape" d="M222,318 L344,306 L346,398 L258,414 L218,378 Z"/>
+            <text class="region-label" x="280" y="362">경남</text>
+          </g>
+          <g class="region-group" data-region="제주">
+            <ellipse class="region-shape" cx="145" cy="508" rx="44" ry="20"/>
+            <text class="region-label" x="145" y="512">제주</text>
+          </g>
+          <g id="map-pins"></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="list-card">
+      <div class="list-head">
+        <div class="list-title" id="list-title">전국 학교별 시국선언·대자보</div>
+        <div class="list-count" id="list-count"></div>
+      </div>
+      <div class="school-list" id="school-list"></div>
+    </section>
+  </div>
+
+  <section class="sources-box">
+    <strong>주요 출처 및 기준</strong><br>
+    • <strong>대학시국선언지도</strong> (2026.12.14 09:30 기준): 전국 125개 대학 250건 (탄핵 비판·우려 212, 지지 32, 기타 6) — <a href="https://desinger-leejunwon.github.io/campus-declaration-map-2026/" target="_blank">desinger-leejunwon.github.io/campus-declaration-map-2026/</a><br>
+    • <strong>우리는 조희대 탄핵 반대에 반대한다</strong> (2026.12.14 기준): 탄핵 찬성·반대 성명 비판 아카이브 49건 — <a href="https://jo-ban-ban.pages.dev/all" target="_blank">jo-ban-ban.pages.dev/all</a><br>
+    • <strong>R.I.P Korea 시국선언 원문 아카이브</strong> — <a href="https://ripkorea.com/statements/" target="_blank">ripkorea.com/statements/</a><br>
+    • <strong>중·고교 및 로스쿨 공동성명</strong>: 연합뉴스·조선일보·한겨레·뉴시스·헤럴드경제·중앙일보 보도(12.11~12.14) 기준 (총 8개교/그룹 확인, 12.14 기준 중·고교 탄핵 찬성 단위 선언은 미확인)
+  </section>
+</div>
+
+<script>
+const REGION_COORDS = {
+  "서울": { x: 152, y: 92 },
+  "인천": { x: 96, y: 98 },
+  "경기": { x: 186, y: 156 },
+  "강원": { x: 282, y: 78 },
+  "충북": { x: 248, y: 184 },
+  "충남": { x: 142, y: 196 },
+  "세종": { x: 186, y: 196 },
+  "대전": { x: 204, y: 228 },
+  "전북": { x: 166, y: 280 },
+  "광주": { x: 146, y: 344 },
+  "전남": { x: 148, y: 386 },
+  "경북": { x: 336, y: 204 },
+  "대구": { x: 312, y: 264 },
+  "울산": { x: 382, y: 300 },
+  "부산": { x: 372, y: 344 },
+  "경남": { x: 280, y: 338 },
+  "제주": { x: 145, y: 486 }
+};
+
+// 출처 기반 검증된 학교별·대자보별 데이터
+const SCHOOLS = [
+  // 중학교 (경기)
+  {
+    name: "평택 청옥중학교",
+    region: "경기",
+    level: "mid",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "학생 21명 (12.11 · SNS)", title: "「친애하는 청옥중학교의 동지들! 자유(自由)는 반항의 포상이다」", summary: "헌법 제103조 법관 독립 강조, 탄핵 찬성 의원 169명 사과·헌재 공정 심판 촉구", source: "연합뉴스·조선일보·뉴시스" }
+    ]
+  },
+  // 고등학교 (경기·대구·대전·충남)
+  {
+    name: "성남 분당중앙고등학교",
+    region: "경기",
+    level: "high",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "1학년 학생 일동 (12.11 · SNS)", title: "「역사의 변곡점에서 호헌의 무게를 지게 된 모두에게」", summary: "교과서에서 배운 자유민주주의·삼권분립 훼손 우려, 사법부 독립 보장 촉구", source: "조선일보·경기일보·YTN" }
+    ]
+  },
+  {
+    name: "성남 보평고 · 판교고",
+    region: "경기",
+    level: "high",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "두 학교 학생 50명 (12.12 · SNS)", title: "「사법부 독립 수호와 헌정질서의 회복을 촉구하며」", summary: "보평고 1학년 21명 + 판교고 1·2학년 29명 자발적 참여(학교 전체 공식 입장 아님)", source: "연합뉴스·뉴시스·조선일보" }
+    ]
+  },
+  {
+    name: "용인 소재 고등학교",
+    region: "경기",
+    level: "high",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "2학년 학생 2명 (12.13 · 언론 전달)", title: "「그대들이 외치던 민주는 어디에 갔는가?」", summary: "정치 과목서 배운 삼권분립 훼손 지적, 탄핵소추권 남용 중단·헌재 공정 판단 요구", source: "연합뉴스·TV조선·서울신문" }
+    ]
+  },
+  {
+    name: "대구과학고등학교",
+    region: "대구",
+    level: "high",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "총학생회 SNS 게시 (12.11 · 이후 13일 삭제)", title: "「황금벌의 솔개들아, 침묵하지 말라」", summary: "고교 단위 첫 시국선언으로 주목. 이후 학생회 측은 사전 협의·의결 없었다고 해명", source: "연합뉴스·한겨레·조선일보" }
+    ]
+  },
+  {
+    name: "대전 보문고등학교",
+    region: "대전",
+    level: "high",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "재학생 (12.12 · SNS)", title: "SNS 시국선언문", summary: "재판 내용이 곧바로 탄핵 사유가 된다면 어느 법관이 소신껏 판결하겠느냐고 반문", source: "조선일보" }
+    ]
+  },
+  {
+    name: "충남 공주고등학교",
+    region: "충남",
+    level: "high",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "재학생 및 졸업생 92명 (12.13)", title: "시국선언문", summary: "학교의 항일운동·1960년 시위 역사를 언급하며 헌정질서·사법부 독립 촉구", source: "헤럴드경제" }
+    ]
+  },
+
+  // 주요 대학교 (서울)
+  {
+    name: "서울대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 6,
+    blueCount: 2,
+    statements: [
+      { stance: "red", who: "총학생회 단과대학생회장연석회의 운영위 (12.13)", title: "「민주주의는 절제(節制) 위에 선다」", summary: "대화·설득 없는 직무정지 우려, 법관 독립 판단 위축 경계", source: "대학시국선언지도·중앙일보" },
+      { stance: "red", who: "역사학부 학생회 · 트루스포럼 · 개인/공동 (12.11~12)", title: "「정치의 이름으로 사법부를 흔들지 말라」 등 5건", summary: "발의 이튿날 가결 등 숙의 부족 및 삼권분립 훼손 비판", source: "대학시국선언지도·R.I.P Korea" },
+      { stance: "blue", who: "서양사학과 22학번 · 물리천문학부 재학생 등 (12.13)", title: "「민주주의는 조희대 탄핵으로 바로 선다」 외 1건", summary: "사법부의 비상계엄 대응 및 재판 절차 비판, 대법원장 파면 촉구", source: "우리는 조희대 탄핵 반대에 반대한다" }
+    ]
+  },
+  {
+    name: "고려대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 11,
+    blueCount: 3,
+    statements: [
+      { stance: "red", who: "총학 중앙비대위 · 정경대 · 동아리연합회 · 전 총학회장 등 (12.10~12)", title: "「균형의 무게추를 수호해야 할 이들에게」 등 11건", summary: "탄핵소추권의 신중함과 절제 요구, 교내 게시판 대자보 훼손 사건도 발생", source: "대학시국선언지도·조선일보" },
+      { stance: "blue", who: "사회학과 26학번 · 정외과 24학번 · 자전 26학번 (12.11~13)", title: "「조희대를 끌어내리는 것이야말로 압제를 불사르는 것이다」 등 3건", summary: "총학 비대위 성명 반박 및 내란 청산·사법부 책임 강조", source: "우리는 조희대 탄핵 반대에 반대한다" }
+    ]
+  },
+  {
+    name: "연세대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 4,
+    blueCount: 1,
+    statements: [
+      { stance: "red", who: "총학생회 중앙운영위원회 · 자유연세 · 학과/개인 (12.11~12)", title: "「대법원장 탄핵소추에 반대한다」 등 4건", summary: "충분한 소명과 숙의 없는 사법부 수장 직무정지 반대", source: "대학시국선언지도·중앙일보" },
+      { stance: "blue", who: "천문우주학과 재학생 (12.13)", title: "「원인이 있어야 결과가 나온다」", summary: "조희대 대법원장 탄핵소추 적극 찬동 대자보", source: "우리는 조희대 탄핵 반대에 반대한다" }
+    ]
+  },
+  {
+    name: "중앙대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 7,
+    blueCount: 1,
+    statements: [
+      { stance: "red", who: "서울·다빈치 캠퍼스 중운위 · 학부/개인 (12.11~12)", title: "「권력 앞에 의(義)를, 민주주의 앞에 참(眞)을」 등 7건", summary: "재판 진행 과정까지 탄핵 사유가 되면 법관 독립 판단이 훼손된다고 우려", source: "대학시국선언지도·파이낸셜뉴스" },
+      { stance: "blue", who: "재학생 일동 (12.12 · 30명 대자보)", title: "「내란을 옹호하는 궤변에 의혈의 이름을 붙이지 말라」", summary: "탄핵의 본질은 내란 세력 청산이라며 총학·중운위 성명 비판 (기타 중립 대자보 2건 별도)", source: "한겨레·조반반" }
+    ]
+  },
+  {
+    name: "건국대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 3,
+    blueCount: 2,
+    statements: [
+      { stance: "red", who: "기계항공공학부 학생회장단 · 개인 (12.11~12)", title: "「무너져버린 삼권분립 체제에 애도를 표한다」 등 3건", summary: "헌법적 근거 소명과 사법부 독립 존중 요구 (글로컬캠퍼스 포함)", source: "대학시국선언지도·R.I.P Korea" },
+      { stance: "blue", who: "사학과 25학번 · 미컴과 재학생 · 노동자연대 (12.12~13)", title: "「조희대 탄핵을 환영한다」 등 2건+", summary: "대법원장 퇴진·파면 촉구 연서명 및 교내 대자보 게시", source: "MBC·조반반" }
+    ]
+  },
+  {
+    name: "성균관대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 4,
+    blueCount: 1,
+    statements: [
+      { stance: "red", who: "총학 연석중운위 · 정외과 53인 · 전 총학회장 등 (12.11~13)", title: "「民無信不立, 국민의 믿음이 없으면 나라가 설 수 없다」 등", summary: "사법부 독립과 정치권력 절제, 헌재의 독립적 판단 촉구", source: "대학시국선언지도·R.I.P Korea" },
+      { stance: "blue", who: "사회학과 25학번 이정민 (12.12)", title: "「우리는 올바른 질문을 하고 있는가?」", summary: "탄핵소추는 입법부의 헌법적 견제 절차라며 대학가 규탄 선언에 반대", source: "뉴스1·한겨레·조반반" }
+    ]
+  },
+  {
+    name: "한양대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 5,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "정책과학대(12.10 23:53 첫 선언) · 서울 중운위 · 인문대 · 경금대 · 개인", title: "「헌정질서와 사법부 독립 수호」 등 5건", summary: "12.10 밤 가장 먼저 시국선언을 시작하며 전국 대학가 선언을 촉발", source: "대학시국선언지도·조선일보" }
+    ]
+  },
+  {
+    name: "서울시립대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 2,
+    blueCount: 2,
+    statements: [
+      { stance: "red", who: "총학생회 · 국제관계학과 등 (12.11)", title: "「저울이 부러진 나라에 내일이 없다」 등 2건", summary: "삼권분립 훼손과 사법부 독립 침해 우려", source: "파이낸셜뉴스·대학시국선언지도" },
+      { stance: "blue", who: "토목공학과 26학번(12.13) · 수학과 24학번(12.14)", title: "「조희대는 탄핵당해 마땅하다」 등 2건", summary: "사법부의 책임을 강조하며 탄핵소추 환영", source: "조반반" }
+    ]
+  },
+  {
+    name: "이화여자대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 2,
+    blueCount: 1,
+    statements: [
+      { stance: "red", who: "이화여대 학생 일동 · 익명 재학생 (12.11)", title: "탄핵소추 비판 시국선언 2건", summary: "국회의 성급한 탄핵 의결 절차 비판", source: "대학시국선언지도" },
+      { stance: "blue", who: "재학생 대자보 (12.12)", title: "「대학가의 성명이 출석 체크가 될 때, 우리가 잃는 것은 무엇인가」", summary: "구체적 소추 사유 논의 없는 성명을 비판하며 사법부 책임 지적", source: "한겨레·이데일리·조반반" }
+    ]
+  },
+  {
+    name: "동덕여자대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 0,
+    blueCount: 2,
+    statements: [
+      { stance: "blue", who: "사회과학대 재학생(12.12) · 국제경영학과 19학번(12.13)", title: "「조희대 탄핵이 내란 청산의 첫걸음」 등 2건", summary: "비상계엄 당시 사법부 침묵을 비판하며 탄핵 가결 환영", source: "대학시국선언지도·조반반" }
+    ]
+  },
+  {
+    name: "성공회대학교",
+    region: "서울",
+    level: "univ",
+    redCount: 0,
+    blueCount: 2,
+    statements: [
+      { stance: "blue", who: "신문방송학과 재학생(12.13) · 사회융합자율학부 23학번(12.14)", title: "「조희대를 파면하는 것이 삼권분립을 지키는 길」 등 2건", summary: "헌법재판소의 조속한 파면 촉구", source: "조반반·대학시국선언지도" }
+    ]
+  },
+  {
+    name: "명지대 · 경희대 · 한국외대 · 동국대 · 국민대 · 숭실대 · 홍익대 · 서강대 외 서울권",
+    region: "서울",
+    level: "univ",
+    redCount: 25,
+    blueCount: 5,
+    statements: [
+      { stance: "red", who: "경희대·외대·동국대·국민대·숭실대·홍익대·서강대·세종대·광운대·상명대·서울교대·총신대·장신대·감신대·성신여대·덕성여대·삼육대·서경대·한성대·한국성서대·명지전문대 총학/중운위", title: "총학·중운위 중심 탄핵 반대·우려 시국선언 다수", summary: "서울 45개 대학 중 37곳 참여 (대학시국선언지도 12.14 09:30 기준)", source: "대학시국선언지도" },
+      { stance: "blue", who: "명지대 재학생 10인 · 세종대 법학24 · 서울과기대 조형예술 · 추계예대 작곡22 · 한양여대 세라믹25 · 경희사이버대 25", title: "탄핵 찬성 대자보 및 개인/단체 성명", summary: "내란 청산 및 사법개혁 촉구 성명 게시", source: "조반반·대학시국선언지도" }
+    ]
+  },
+
+  // 경기 대학교
+  {
+    name: "경기권 23개 대학 (단국대·아주대·경기대·가천대·수원대·한신대 등)",
+    region: "경기",
+    level: "univ",
+    redCount: 26,
+    blueCount: 3,
+    statements: [
+      { stance: "red", who: "단국대·아주대·경기대·가천대·한국항공대·한국공학대·한양대ERICA·서울신학대·가톨릭대·강남대·용인대·수원대·협성대·성결대·평택대·대진대·차의과학대·신한대·을지대·농협대·동아방송예술대 총학/학생회", title: "경기 32개 대학 중 23곳 시국선언 참여", summary: "다수결보다 헌법적 정당성과 사법부 독립을 지켜야 한다는 성명 잇따라 발표", source: "대학시국선언지도·중앙일보" },
+      { stance: "blue", who: "경기대 일어일문22 · 한신대 심리아동21 · 청강문화산업대 23학번 · 단국대 철학25", title: "탄핵 찬성 개인 대자보 및 성명", summary: "사법부 견제와 내란 청산을 강조하는 탄핵 지지 입장 표명", source: "대학시국선언지도·조반반" }
+    ]
+  },
+
+  // 인천
+  {
+    name: "인하대학교 · 인천대학교",
+    region: "인천",
+    level: "univ",
+    redCount: 4,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "인천대 총학 · 인하대·인천대 연합 시국선언 일동 · 인하정신 일동 (12.11~12)", title: "시국선언 4건 (인천 4개 대학 중 2곳)", summary: "사법권 독립과 삼권분립 원칙 준수 요구", source: "대학시국선언지도" }
+    ]
+  },
+
+  // 대전
+  {
+    name: "KAIST · 충남대 · 한남대 · 목원대 · 한밭대 · 대전대 · 우송대",
+    region: "대전",
+    level: "univ",
+    redCount: 7,
+    blueCount: 4,
+    statements: [
+      { stance: "red", who: "충남대 비대위 · 한밭대·한남대·대전대·목원대 총학 · KAIST 24학번 · 우송대 22학번 (12.11~12)", title: "「삼권분립의 사망을 선고한다」 등 7건", summary: "국회의 탄핵소추권 행사 정당성 소명 및 사법부 독립 촉구", source: "대학시국선언지도·뉴스1" },
+      { stance: "blue", who: "KAIST 26학번(12.14) · 한남대 사학22·화공20(12.13) · 목원대 사복21(12.13)", title: "「악행을 변호하는 데 민주주의를 쓰지 말라」 등 4건", summary: "국회 탄핵소추 환영 및 헌재 파면 촉구", source: "조반반·R.I.P Korea" }
+    ]
+  },
+
+  // 충북·충남·세종·강원
+  {
+    name: "충청·강원권 대학 (충북대·공주대·강원대·한림대 등)",
+    region: "충북",
+    level: "univ",
+    redCount: 6,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "충북대 총학 · 한국교통대 총학/철도대 · 세명대 총학", title: "충북 3개교 6건 시국선언", summary: "충남대·충북대 공동성명 포함 사법부 독립 촉구", source: "대학시국선언지도" }
+    ]
+  },
+  {
+    name: "충남권 7개 대학 (공주대·백석대·한기대·순천향대 등)",
+    region: "충남",
+    level: "univ",
+    redCount: 9,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "공주대·백석대·한국기술교육대·한서대·순천향대·선문대·남서울대", title: "충남 15개 대학 중 7곳 9건 시국선언", summary: "헌법 질서와 권력 분립 원칙 수호 요구", source: "대학시국선언지도" }
+    ]
+  },
+  {
+    name: "세종권 대학 (한국영상대 · 고대/홍대 세종)",
+    region: "세종",
+    level: "univ",
+    redCount: 3,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "한국영상대 · 홍익대 세종 중운위 · 고려대 세종 단과대/학회", title: "탄핵소추 비판 성명 3건", summary: "삼권분립 훼손 우려 및 숙의 절차 지적", source: "대학시국선언지도" }
+    ]
+  },
+  {
+    name: "강원권 4개 대학 (강원대·한림대·가톨릭관동대·한림성심대)",
+    region: "강원",
+    level: "univ",
+    redCount: 7,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "강원대 춘천·삼척·원주·강릉 캠퍼스 · 한림대 · 가톨릭관동대 · 한림성심대", title: "「숙의 없는 탄핵소추안, 균형을 잃은 견제」 등 7건", summary: "강원 8개 대학 중 4곳 참여", source: "대학시국선언지도·뉴스1" }
+    ]
+  },
+
+  // 호남 (광주·전남·전북)
+  {
+    name: "전남대학교 · 광주대학교",
+    region: "광주",
+    level: "univ",
+    redCount: 8,
+    blueCount: 1,
+    statements: [
+      { stance: "red", who: "전남대 중운위·단과대 3곳·학과 · 광주대 12인 (12.11~13)", title: "「5·18 민주화운동을 기억하며 헌법 정신 확인 촉구」 등 8건", summary: "충분한 공론화 없는 탄핵 강행 규탄 및 재판받을 권리 침해 우려", source: "조선일보·대학시국선언지도" },
+      { stance: "blue", who: "전남대 사학과 22학번 재학생 (12.13)", title: "「삼권분립 파괴범 조희대 탄핵 환영한다!」", summary: "헌법재판소의 신속 파면 촉구", source: "조반반·대학시국선언지도" }
+    ]
+  },
+  {
+    name: "전북권 4개 대학 (전북대·전주대·원광대·군산대)",
+    region: "전북",
+    level: "univ",
+    redCount: 9,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "전북대 중운위/정외과/총동아리 · 전주대 · 원광대 · 군산대 (12.11~13)", title: "「헌법 앞에 선 모든 권력에게 고한다」 등 9건", summary: "견제와 통제의 구분 강조, 민주주의·헌법 수호에 좌우 없음을 천명", source: "조선일보·한겨레·대학시국선언지도" }
+    ]
+  },
+  {
+    name: "전남권 2개 대학 (국립목포대·국립순천대)",
+    region: "전남",
+    level: "univ",
+    redCount: 2,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "목포대 총학생회 · 순천대 총학생회 (12.11)", title: "탄핵소추 우려 시국선언 2건", summary: "사법부 독립과 삼권분립 원칙 훼손 우려", source: "뉴스1·대학시국선언지도" }
+    ]
+  },
+
+  // 대구·경북
+  {
+    name: "경북대학교 · 계명대학교 · DGIST · 대구보건대",
+    region: "대구",
+    level: "univ",
+    redCount: 4,
+    blueCount: 2,
+    statements: [
+      { stance: "red", who: "경북대 총학 · 계명대 총학 · DGIST 대학원생 · 대구보건대 총학 (12.11~13)", title: "「탄핵소추 사유, 파면 정당화 부족…헌재 기각 촉구」 등 4건", summary: "전원합의체·법관 인사 차질로 인한 국민 재판권 피해 우려", source: "파이낸셜뉴스·대학시국선언지도" },
+      { stance: "blue", who: "경북대 공과대 재학생 · 계명대 재학생 (12.13)", title: "「무너진 사법 신뢰 바로 세우자」 등 2건", summary: "조희대 대법원장 탄핵 환영 및 파면 촉구", source: "조반반·대학시국선언지도" }
+    ]
+  },
+  {
+    name: "영남대 · 한동대 · 대구대 외 경북 9개 대학",
+    region: "경북",
+    level: "univ",
+    redCount: 10,
+    blueCount: 3,
+    statements: [
+      { stance: "red", who: "영남대 총학(12.15 거리집회 예고) · 한동대 · 대구가톨릭대 · 경일대 · 대구한의대 · 금오공대 · 경국대 · 영남신학대", title: "경북 18개 대학 중 9곳 참여", summary: "영남대 총학은 15일 영남대역 앞 대학생 공동집회 예고", source: "연합뉴스·파이낸셜뉴스·대학시국선언지도" },
+      { stance: "blue", who: "영남대 재학생 일동/공과대 · 대구대 시각디자인학과 (12.12~13)", title: "「조희대와 대법원의 이중 잣대는 내란 동조 행위」 등 3건", summary: "대법원장 탄핵 지지 및 사법개혁 촉구", source: "조반반·대학시국선언지도" }
+    ]
+  },
+
+  // 부산·울산·경남
+  {
+    name: "부산대학교 · 동아대학교 외 부산 10개 대학",
+    region: "부산",
+    level: "univ",
+    redCount: 15,
+    blueCount: 2,
+    statements: [
+      { stance: "red", who: "부산대(총학·대학원·사학과) · 부경대 · 한국해양대 · 경성대 · 동아대 · 동의대 · 신라대 · 동서대 · 고신대 · 동명대", title: "부산 13개 대학 중 10곳 참여 (15건 반대·우려)", summary: "사법부 장악 시도 규탄 및 헌법상 권한 행사의 정당성 촉구", source: "뉴스1·대학시국선언지도" },
+      { stance: "blue", who: "부산대 사학과 26학번(12.12) · 동아대 정외과 26학번(12.13)", title: "「사법개혁 없이는 진정한 민주주의 실현도 불가능」 등 2건", summary: "조희대 대법원장 탄핵 찬성 및 사법개혁 촉구", source: "조반반·대학시국선언지도" }
+    ]
+  },
+  {
+    name: "UNIST · 울산대학교 · 울산과학대",
+    region: "울산",
+    level: "univ",
+    redCount: 3,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "UNIST 학부 총학 비대위 · 울산대 총학 · 울산과학대 총학", title: "「사법부를 길들이는 정치는 결코 개혁이 될 수 없다」 등 3건 (울산 3/3 참여)", summary: "의석수가 아닌 위헌·위법 행위의 중대성으로 증명해야 한다고 지적", source: "뉴스1·대학시국선언지도" }
+    ]
+  },
+  {
+    name: "경상국립대 · 창원대 · 인제대 · 영산대 · 가야대",
+    region: "경남",
+    level: "univ",
+    redCount: 7,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "경상국립대 총학/법대 · 창원대 중운위 · 인제대 총학 · 영산대 총학 · 가야대 개인", title: "경남 9개 대학 중 5곳 7건 시국선언", summary: "삼권분립과 법치주의 수호 촉구", source: "뉴스1·대학시국선언지도" }
+    ]
+  },
+
+  // 제주
+  {
+    name: "제주대학교 · 제주한라대학교",
+    region: "제주",
+    level: "univ",
+    redCount: 2,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "제주대 총학 · 제주한라대 총학 (12.12)", title: "제주 3개 대학 중 2곳 시국선언", summary: "제주대 로스쿨 학생회장도 전국 로스쿨 공동성명에 동참", source: "대학시국선언지도·TV조선" }
+    ]
+  },
+
+  // 전국 공동
+  {
+    name: "전국 로스쿨 25곳 · 대학생 공동/전국단체",
+    region: "서울",
+    level: "univ",
+    redCount: 2,
+    blueCount: 5,
+    statements: [
+      { stance: "red", who: "전국 25개 법학전문대학원 학생 1,063명 · 한국대학총학생회공동포럼(16개교) (12.11~13)", title: "「헌법이 정한 권력의 한계를 준수하고, 사법권의 독립을 존중하라」", summary: "실명 497·익명 566명 서명. 예비 법조인 집단성명 및 16개 대학 공동행동 추진", source: "조선일보·중앙일보·서울신문" },
+      { stance: "blue", who: "전국대학생연대 · 한국대학생진보연합 · 진보대학생넷 · 노동자연대 학생그룹 · 청년촛불행동 (12.11~13)", title: "「조희대 탄핵이 삼권분립 수호다」 등 5개 단체 성명", summary: "헌법상 국회 탄핵소추권 정당성 강조 및 내란청산·사법개혁 촉구", source: "한겨레·프레시안·조반반" }
+    ]
+  }
+];
+
+const LS_KEY_LEVEL = "impeachment_map_level";
+const LS_KEY_STANCE = "impeachment_map_stance";
+const LS_KEY_REGION = "impeachment_map_region";
+
+let state = {
+  level: localStorage.getItem(LS_KEY_LEVEL) || "all",
+  stance: localStorage.getItem(LS_KEY_STANCE) || "all",
+  region: localStorage.getItem(LS_KEY_REGION) || "all",
+  query: ""
+};
+
+function getItemStance(item) {
+  if (item.redCount > 0 && item.blueCount > 0) return "mix";
+  if (item.blueCount > 0) return "blue";
+  return "red";
+}
+
+function getFiltered() {
+  const q = state.query.trim().toLowerCase();
+  return SCHOOLS.filter(item => {
+    if (state.level !== "all" && item.level !== state.level) return false;
+    const st = getItemStance(item);
+    if (state.stance !== "all" && st !== state.stance) return false;
+    if (state.region !== "all" && item.region !== state.region) return false;
+    if (q) {
+      const text = [
+        item.name,
+        item.region,
+        ...item.statements.map(s => `${s.who} ${s.title} ${s.summary} ${s.source}`)
+      ].join(" ").toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderMapPins(items) {
+  const pinsLayer = document.getElementById("map-pins");
+  pinsLayer.innerHTML = "";
+  const byRegion = {};
+  for (const r of Object.keys(REGION_COORDS)) {
+    byRegion[r] = { red: 0, blue: 0, hasHigh: false, hasMid: false };
+  }
+  for (const item of items) {
+    const r = byRegion[item.region];
+    if (!r) continue;
+    r.red += item.redCount;
+    r.blue += item.blueCount;
+    if (item.level === "high") r.hasHigh = true;
+    if (item.level === "mid") r.hasMid = true;
+  }
+
+  for (const [region, coord] of Object.entries(REGION_COORDS)) {
+    const info = byRegion[region];
+    if (!info || (info.red === 0 && info.blue === 0)) continue;
+
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "pin-group");
+    g.addEventListener("click", () => selectRegion(region));
+
+    if (info.red > 0 && info.blue > 0) {
+      // Split badge: red left, blue right
+      const c1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c1.setAttribute("cx", coord.x - 11);
+      c1.setAttribute("cy", coord.y);
+      c1.setAttribute("r", 11);
+      c1.setAttribute("fill", "var(--red)");
+      c1.setAttribute("stroke", "#fff");
+      c1.setAttribute("stroke-width", "1.5");
+      g.appendChild(c1);
+
+      const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t1.setAttribute("x", coord.x - 11);
+      t1.setAttribute("y", coord.y);
+      t1.setAttribute("class", "pin-text");
+      t1.textContent = info.red;
+      g.appendChild(t1);
+
+      const c2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c2.setAttribute("cx", coord.x + 11);
+      c2.setAttribute("cy", coord.y);
+      c2.setAttribute("r", 11);
+      c2.setAttribute("fill", "var(--blue)");
+      c2.setAttribute("stroke", "#fff");
+      c2.setAttribute("stroke-width", "1.5");
+      g.appendChild(c2);
+
+      const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t2.setAttribute("x", coord.x + 11);
+      t2.setAttribute("y", coord.y);
+      t2.setAttribute("class", "pin-text");
+      t2.textContent = info.blue;
+      g.appendChild(t2);
+    } else {
+      const isRed = info.red > 0;
+      const count = isRed ? info.red : info.blue;
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", coord.x);
+      c.setAttribute("cy", coord.y);
+      c.setAttribute("r", 11);
+      c.setAttribute("fill", isRed ? "var(--red)" : "var(--blue)");
+      c.setAttribute("stroke", "#fff");
+      c.setAttribute("stroke-width", "1.5");
+      g.appendChild(c);
+
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("x", coord.x);
+      t.setAttribute("y", coord.y);
+      t.setAttribute("class", "pin-text");
+      t.textContent = count;
+      g.appendChild(t);
+    }
+
+    if (info.hasHigh || info.hasMid) {
+      const tag = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      tag.setAttribute("x", coord.x);
+      tag.setAttribute("y", coord.y - 14);
+      tag.setAttribute("text-anchor", "middle");
+      tag.setAttribute("class", "school-type-tag");
+      const parts = [];
+      if (info.hasHigh) parts.push("고");
+      if (info.hasMid) parts.push("중");
+      tag.textContent = parts.join("·");
+      g.appendChild(tag);
+    }
+
+    pinsLayer.appendChild(g);
+  }
+}
+
+function renderList(items) {
+  const listEl = document.getElementById("school-list");
+  const titleEl = document.getElementById("list-title");
+  const countEl = document.getElementById("list-count");
+
+  const levelNames = { all: "전체 학교", univ: "대학교", high: "고등학교", mid: "중학교" };
+  titleEl.textContent = `${state.region === "all" ? "전국" : state.region} · ${levelNames[state.level]}`;
+  countEl.textContent = `${items.length}개 그룹`;
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">선택한 조건에 해당하는 시국선언·대자보가 없습니다.</div>`;
+    return;
+  }
+
+  const levelLabel = { univ: "대학교", high: "고등학교", mid: "중학교" };
+  listEl.innerHTML = items.map(item => {
+    const st = getItemStance(item);
+    const stanceBadge =
+      st === "mix"
+        ? `<span class="badge mix">반대 ${item.redCount} · 찬성 ${item.blueCount}</span>`
+        : st === "blue"
+        ? `<span class="badge blue">찬성 ${item.blueCount}건</span>`
+        : `<span class="badge red">반대 ${item.redCount}건</span>`;
+
+    const stmtsHtml = item.statements
+      .filter(s => state.stance === "all" || state.stance === "mix" || s.stance === state.stance)
+      .map(s => `
+        <div class="stmt ${s.stance}">
+          <div class="stmt-head ${s.stance}">${s.stance === "red" ? "🔴 반대·우려" : "🔵 찬성·지지"} · ${s.who}</div>
+          <div><strong>${s.title}</strong></div>
+          <div>${s.summary}</div>
+          <div class="stmt-src">출처: ${s.source}</div>
+        </div>
+      `).join("");
+
+    return `
+      <article class="school-item stance-${st}">
+        <div class="item-top">
+          <div class="school-name">${item.name}</div>
+          <div class="badges">
+            <span class="badge level">${item.region} · ${levelLabel[item.level]}</span>
+            ${stanceBadge}
+          </div>
+        </div>
+        <div class="stmt-list">${stmtsHtml}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+function syncUI() {
+  document.querySelectorAll("#level-filters .seg-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.level === state.level);
+  });
+  document.querySelectorAll("#stance-filters .seg-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.stance === state.stance);
+  });
+  document.querySelectorAll(".region-group").forEach(g => {
+    g.classList.toggle("selected", g.dataset.region === state.region);
+  });
+
+  const items = getFiltered();
+  renderMapPins(items);
+  renderList(items);
+}
+
+function selectRegion(region) {
+  state.region = state.region === region ? "all" : region;
+  localStorage.setItem(LS_KEY_REGION, state.region);
+  syncUI();
+}
+
+document.querySelectorAll("#level-filters .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.level = btn.dataset.level;
+    localStorage.setItem(LS_KEY_LEVEL, state.level);
+    syncUI();
+  });
+});
+
+document.querySelectorAll("#stance-filters .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.stance = btn.dataset.stance;
+    localStorage.setItem(LS_KEY_STANCE, state.stance);
+    syncUI();
+  });
+});
+
+document.querySelectorAll(".region-group").forEach(g => {
+  g.addEventListener("click", () => selectRegion(g.dataset.region));
+});
+
+document.getElementById("reset-region").addEventListener("click", () => {
+  state.region = "all";
+  localStorage.setItem(LS_KEY_REGION, "all");
+  syncUI();
+});
+
+document.getElementById("search-input").addEventListener("input", (e) => {
+  state.query = e.target.value;
+  syncUI();
+});
+
+syncUI();
+</script>
+</body>
+</html>
