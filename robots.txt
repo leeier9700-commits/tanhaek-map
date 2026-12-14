@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leeier9700-commits.github.io/tanhaek-map/sitemap.xml
