@@ -494,27 +494,27 @@
     <div class="summary-grid">
       <div class="stat">
         <div class="stat-label">대학 시국선언</div>
-        <div class="stat-val" id="sum-total">250건</div>
-        <div class="stat-sub">125개교 · 대학시국선언지도</div>
+        <div class="stat-val" id="sum-total">261건</div>
+        <div class="stat-sub">130개교 · 대학시국선언지도</div>
       </div>
       <div class="stat">
         <div class="stat-label">탄핵 반대·우려</div>
-        <div class="stat-val red" id="sum-red">212건</div>
-        <div class="stat-sub" id="sum-red-sub">대학 212 + 중·고교 8</div>
+        <div class="stat-val red" id="sum-red">225건</div>
+        <div class="stat-sub" id="sum-red-sub">대학 225 + 중·고교 9</div>
       </div>
       <div class="stat">
         <div class="stat-label">탄핵 찬성·지지</div>
-        <div class="stat-val blue" id="sum-blue">32~49건</div>
-        <div class="stat-sub" id="sum-blue-sub">지도 32 · 조반반 49건</div>
+        <div class="stat-val blue" id="sum-blue">32~58건</div>
+        <div class="stat-sub" id="sum-blue-sub">지도 32 · 조반반 58건</div>
       </div>
     </div>
     <div class="ratio-track">
-      <div class="ratio-red" id="ratio-red" style="width: 86.9%;"></div>
-      <div class="ratio-blue" id="ratio-blue" style="width: 13.1%;"></div>
+      <div class="ratio-red" id="ratio-red" style="width: 87.5%;"></div>
+      <div class="ratio-blue" id="ratio-blue" style="width: 12.5%;"></div>
     </div>
     <div class="ratio-caption">
-      <span id="cap-left">대학시국선언지도 기준: 반대·우려 212건 (86.9%)</span>
-      <span id="cap-right">지지 32건 (13.1%) · 기타 6건</span>
+      <span id="cap-left">대학시국선언지도 기준: 반대·우려 225건 (87.5%)</span>
+      <span id="cap-right">지지 32건 (12.5%) · 기타 4건</span>
     </div>
   </section>
 
@@ -627,10 +627,10 @@
 
   <section class="sources-box">
     <strong>주요 출처 및 기준</strong><br>
-    • <strong>대학시국선언지도</strong> (2026.12.14 09:30 기준): 전국 125개 대학 250건 (탄핵 비판·우려 212, 지지 32, 기타 6) — <a href="https://desinger-leejunwon.github.io/campus-declaration-map-2026/" target="_blank">desinger-leejunwon.github.io/campus-declaration-map-2026/</a><br>
-    • <strong>우리는 조희대 탄핵 반대에 반대한다</strong> (2026.12.14 기준): 탄핵 찬성·반대 성명 비판 아카이브 49건 — <a href="https://jo-ban-ban.pages.dev/all" target="_blank">jo-ban-ban.pages.dev/all</a><br>
-    • <strong>R.I.P Korea 시국선언 원문 아카이브</strong> — <a href="https://ripkorea.com/statements/" target="_blank">ripkorea.com/statements/</a><br>
-    • <strong>중·고교 및 로스쿨 공동성명</strong>: 연합뉴스·조선일보·한겨레·뉴시스·헤럴드경제·중앙일보 보도(12.11~12.14) 기준 (총 8개교/그룹 확인, 12.14 기준 중·고교 탄핵 찬성 단위 선언은 미확인)
+    • <strong>대학시국선언지도</strong> (2026.12.15 10:05 기준): 전국 130개 대학 261건 (탄핵 비판·우려 225, 지지 32, 기타 4) — <a href="https://desinger-leejunwon.github.io/campus-declaration-map-2026/" target="_blank">desinger-leejunwon.github.io/campus-declaration-map-2026/</a><br>
+    • <strong>우리는 조희대 탄핵 반대에 반대한다</strong> (2026.12.15 확인): 탄핵 찬성·반대 성명 비판 아카이브 58건 — <a href="https://jo-ban-ban.pages.dev/all" target="_blank">jo-ban-ban.pages.dev/all</a><br>
+    • <strong>R.I.P Korea 시국선언 원문 아카이브</strong> (141개 대학 298편) — <a href="https://ripkorea.com/statements/" target="_blank">ripkorea.com/statements/</a><br>
+    • <strong>중·고교 및 로스쿨 공동성명</strong>: 연합뉴스·조선일보·한겨레·뉴시스·헤럴드경제·중앙일보 보도(12.11~12.15) 기준 (총 9개교·그룹 확인, 12.15 기준 중·고교 탄핵 찬성 단위 선언은 미확인)
   </section>
 </div>
 
@@ -657,7 +657,17 @@ const REGION_COORDS = {
 
 // 출처 기반 검증된 학교별·대자보별 데이터
 const SCHOOLS = [
-  // 중학교 (경기)
+  // 중학교 (서울·경기)
+  {
+    name: "서울 신연중학교",
+    region: "서울",
+    level: "mid",
+    redCount: 1,
+    blueCount: 0,
+    statements: [
+      { stance: "red", who: "재학생 64명 (12.14 · 교내 대자보)", title: "「침묵하는 지성(知性)이 아닌 행동하는 양심(良心)」", summary: "헌법 제103조 법관 독립 인용, 6가지 탄핵 사유 중대성 의문 제기 및 삼권분립 훼손 비판", source: "조선일보·매일경제·뉴시스" }
+    ]
+  },
   {
     name: "평택 청옥중학교",
     region: "경기",
@@ -710,13 +720,14 @@ const SCHOOLS = [
     ]
   },
   {
-    name: "대전 보문고등학교",
+    name: "대전 보문고등학교 · 전국 청소년 서명",
     region: "대전",
     level: "high",
-    redCount: 1,
+    redCount: 2,
     blueCount: 0,
     statements: [
-      { stance: "red", who: "재학생 (12.12 · SNS)", title: "SNS 시국선언문", summary: "재판 내용이 곧바로 탄핵 사유가 된다면 어느 법관이 소신껏 판결하겠느냐고 반문", source: "조선일보" }
+      { stance: "red", who: "대전 보문고 재학생 (12.12 · SNS)", title: "SNS 시국선언문", summary: "재판 내용이 곧바로 탄핵 사유가 된다면 어느 법관이 소신껏 판결하겠느냐고 반문", source: "조선일보" },
+      { stance: "red", who: "전국 청소년 탄핵 반대 시국선언 (대전 고교생 중심 중1~고3 46명 · 12.15 보도)", title: "「대한민국의 헌법은 권력보다 위에 있다」", summary: "서울·부산·경남 등 중1~고3 청소년 46명 1차 서명, 2·3차 서명 및 기자회견 추진", source: "조선일보" }
     ]
   },
   {
@@ -854,11 +865,11 @@ const SCHOOLS = [
     name: "명지대 · 경희대 · 한국외대 · 동국대 · 국민대 · 숭실대 · 홍익대 · 서강대 외 서울권",
     region: "서울",
     level: "univ",
-    redCount: 25,
-    blueCount: 5,
+    redCount: 29,
+    blueCount: 6,
     statements: [
-      { stance: "red", who: "경희대·외대·동국대·국민대·숭실대·홍익대·서강대·세종대·광운대·상명대·서울교대·총신대·장신대·감신대·성신여대·덕성여대·삼육대·서경대·한성대·한국성서대·명지전문대 총학/중운위", title: "총학·중운위 중심 탄핵 반대·우려 시국선언 다수", summary: "서울 45개 대학 중 37곳 참여 (대학시국선언지도 12.14 09:30 기준)", source: "대학시국선언지도" },
-      { stance: "blue", who: "명지대 재학생 10인 · 세종대 법학24 · 서울과기대 조형예술 · 추계예대 작곡22 · 한양여대 세라믹25 · 경희사이버대 25", title: "탄핵 찬성 대자보 및 개인/단체 성명", summary: "내란 청산 및 사법개혁 촉구 성명 게시", source: "조반반·대학시국선언지도" }
+      { stance: "red", who: "경희대·외대·동국대·국민대·숭실대·홍익대·서강대·세종대·광운대·상명대·서울교대·강서대·인덕대·총신대·장신대·감신대·성신여대·덕성여대·삼육대·서경대·한성대·한국성서대·명지전문대 총학/중운위", title: "총학·중운위 중심 탄핵 반대·우려 시국선언 다수", summary: "서울 47개 대학 중 40곳 참여 (대학시국선언지도 12.15 10:05 기준)", source: "대학시국선언지도" },
+      { stance: "blue", who: "명지대 재학생 10인 · 세종대 법학24 · 서울과기대 조형예술 · 추계예대 작곡22 · 한양여대 세라믹25 · 경희사이버대 25 · 가톨릭대 사회23", title: "탄핵 찬성 대자보 및 개인/단체 성명", summary: "내란 청산 및 사법개혁 촉구 성명 게시", source: "조반반·대학시국선언지도" }
     ]
   },
 
@@ -889,13 +900,13 @@ const SCHOOLS = [
 
   // 대전
   {
-    name: "KAIST · 충남대 · 한남대 · 목원대 · 한밭대 · 대전대 · 우송대",
+    name: "KAIST · 충남대 · 한남대 · 목원대 · 한밭대 · 대전대 · 우송대 · 배재대",
     region: "대전",
     level: "univ",
-    redCount: 7,
+    redCount: 9,
     blueCount: 4,
     statements: [
-      { stance: "red", who: "충남대 비대위 · 한밭대·한남대·대전대·목원대 총학 · KAIST 24학번 · 우송대 22학번 (12.11~12)", title: "「삼권분립의 사망을 선고한다」 등 7건", summary: "국회의 탄핵소추권 행사 정당성 소명 및 사법부 독립 촉구", source: "대학시국선언지도·뉴스1" },
+      { stance: "red", who: "충남대 비대위 · 한밭대·한남대·대전대·목원대·우송대·배재대 총학/중운위 · KAIST 24학번 (12.11~14)", title: "「삼권분립의 사망을 선고한다」 등 9건", summary: "국회의 탄핵소추권 행사 정당성 소명 및 사법부 독립 촉구", source: "대학시국선언지도·뉴스1" },
       { stance: "blue", who: "KAIST 26학번(12.14) · 한남대 사학22·화공20(12.13) · 목원대 사복21(12.13)", title: "「악행을 변호하는 데 민주주의를 쓰지 말라」 등 4건", summary: "국회 탄핵소추 환영 및 헌재 파면 촉구", source: "조반반·R.I.P Korea" }
     ]
   },
@@ -944,13 +955,13 @@ const SCHOOLS = [
 
   // 호남 (광주·전남·전북)
   {
-    name: "전남대학교 · 광주대학교",
+    name: "전남대학교 · 조선대학교 · 광주대학교",
     region: "광주",
     level: "univ",
-    redCount: 8,
+    redCount: 9,
     blueCount: 1,
     statements: [
-      { stance: "red", who: "전남대 중운위·단과대 3곳·학과 · 광주대 12인 (12.11~13)", title: "「5·18 민주화운동을 기억하며 헌법 정신 확인 촉구」 등 8건", summary: "충분한 공론화 없는 탄핵 강행 규탄 및 재판받을 권리 침해 우려", source: "조선일보·대학시국선언지도" },
+      { stance: "red", who: "전남대 중운위·단과대 3곳·학과 · 조선대 제39대 총학(12.14) · 광주대 12인 (12.11~14)", title: "「5·18 민주화운동을 기억하며 헌법 정신 확인 촉구」 등 9건", summary: "충분한 공론화 없는 탄핵 강행 규탄 및 재판받을 권리 침해 우려", source: "조선일보·대학시국선언지도" },
       { stance: "blue", who: "전남대 사학과 22학번 재학생 (12.13)", title: "「삼권분립 파괴범 조희대 탄핵 환영한다!」", summary: "헌법재판소의 신속 파면 촉구", source: "조반반·대학시국선언지도" }
     ]
   },
@@ -988,27 +999,27 @@ const SCHOOLS = [
     ]
   },
   {
-    name: "영남대 · 한동대 · 대구대 외 경북 9개 대학",
+    name: "영남대 · 한동대 · 대구대 · 구미 4개 대학 외 경북 12개 대학",
     region: "경북",
     level: "univ",
-    redCount: 10,
+    redCount: 12,
     blueCount: 3,
     statements: [
-      { stance: "red", who: "영남대 총학(12.15 거리집회 예고) · 한동대 · 대구가톨릭대 · 경일대 · 대구한의대 · 금오공대 · 경국대 · 영남신학대", title: "경북 18개 대학 중 9곳 참여", summary: "영남대 총학은 15일 영남대역 앞 대학생 공동집회 예고", source: "연합뉴스·파이낸셜뉴스·대학시국선언지도" },
+      { stance: "red", who: "영남대 총학 · 한동대 · 대구가톨릭대 · 경일대 · 대구한의대 · 구미 4개 대학(금오공대·경운대·구미대·폴리텍 구미 12.14 공동선언) · 경국대 · 영남신학대", title: "경북 20개 대학 중 12곳 참여", summary: "구미역 광장 4개 대학 공동 시국선언 등 사법부 독립·삼권분립 원칙 준수 촉구", source: "매일신문·연합뉴스·대학시국선언지도" },
       { stance: "blue", who: "영남대 재학생 일동/공과대 · 대구대 시각디자인학과 (12.12~13)", title: "「조희대와 대법원의 이중 잣대는 내란 동조 행위」 등 3건", summary: "대법원장 탄핵 지지 및 사법개혁 촉구", source: "조반반·대학시국선언지도" }
     ]
   },
 
   // 부산·울산·경남
   {
-    name: "부산대학교 · 동아대학교 외 부산 10개 대학",
+    name: "부산대학교 · 동아대학교 · 부산외대 외 부산 11개 대학",
     region: "부산",
     level: "univ",
-    redCount: 15,
-    blueCount: 2,
+    redCount: 16,
+    blueCount: 3,
     statements: [
-      { stance: "red", who: "부산대(총학·대학원·사학과) · 부경대 · 한국해양대 · 경성대 · 동아대 · 동의대 · 신라대 · 동서대 · 고신대 · 동명대", title: "부산 13개 대학 중 10곳 참여 (15건 반대·우려)", summary: "사법부 장악 시도 규탄 및 헌법상 권한 행사의 정당성 촉구", source: "뉴스1·대학시국선언지도" },
-      { stance: "blue", who: "부산대 사학과 26학번(12.12) · 동아대 정외과 26학번(12.13)", title: "「사법개혁 없이는 진정한 민주주의 실현도 불가능」 등 2건", summary: "조희대 대법원장 탄핵 찬성 및 사법개혁 촉구", source: "조반반·대학시국선언지도" }
+      { stance: "red", who: "부산대(총학·대학원·사학과) · 부경대 · 한국해양대 · 경성대 · 동아대 · 동의대 · 신라대 · 동서대 · 고신대 · 동명대 · 부산외대(12.14)", title: "부산 13개 대학 중 11곳 참여 (16건 반대·우려)", summary: "사법부 장악 시도 규탄 및 헌법상 권한 행사의 정당성 촉구", source: "뉴스1·대학시국선언지도" },
+      { stance: "blue", who: "부산대 사학과 26학번(12.12) · 언어정보21(12.14) · 동아대 정외과 26학번(12.13)", title: "「사법개혁 없이는 진정한 민주주의 실현도 불가능」 등 3건", summary: "조희대 대법원장 탄핵 찬성 및 사법개혁 촉구", source: "조반반·대학시국선언지도" }
     ]
   },
   {
